@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arcade Game Controller | Eric Greene</title>
+<title>Breadboard Calculator | Eric Greene</title>
 <meta name="description" content="Project details.">
 <meta name="theme-color" content="#06050b">
-<meta property="og:type" content="website"><meta property="og:title" content="Arcade Game Controller | Eric Greene"><meta property="og:description" content="Project details.">
+<meta property="og:type" content="website"><meta property="og:title" content="Breadboard Calculator | Eric Greene"><meta property="og:description" content="Project details.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306050b'/%3E%3Cpath d='M37 6 16 36h14l-5 22 23-32H34z' fill='%23ffc928'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,41 +93,51 @@ section.me h2{font:800 clamp(2.5rem,7vw,4.5rem)/1.05 'Archivo',sans-serif;letter
 .page h2{font-size:1.35rem;margin:40px 0 12px}
 .page article p{margin:0 0 1em;color:#cfcae0}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;color:var(--muted);font-size:.9rem}
-</style>
+/* TOUCHUPS-START */
+::selection{background:var(--yellow);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:rgba(6,5,11,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+header .wrap{padding-top:16px;padding-bottom:14px}
+nav a{position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover::after{transform:scaleX(1)}
+.card h4{transition:color .2s}.card:hover h4,.card:focus-visible h4{color:var(--yellow)}
+.thumb{box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.card:hover .thumb{box-shadow:0 18px 40px -18px rgba(255,201,40,.25)}
+.page figure img{box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.page article a:hover{text-decoration-thickness:2px}
+.page h2{padding-top:8px;border-top:1px solid var(--line);margin-top:48px}
+.page article>h2:first-of-type{border-top:0;margin-top:0}
+.back{transition:color .2s,transform .2s}.back:hover{transform:translateX(-3px)}
+@media(max-width:560px){nav a{margin-left:18px}.grid{gap:32px 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* TOUCHUPS-END */</style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="index.html">Eric Greene</a><nav><a href="index.html#about">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">Eric Greene</a><nav><a href="connect.html">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
 <main class="page"><div class="wrap">
 <a class="back" href="index.html#projects">Back to projects</a>
-<h1>Arcade Game Controller</h1>
-<p class="sub">A 3D-printed handheld controller with a built-in screen that plays four arcade-style games I programmed.</p>
-<div class="thumb fit p1"><img src="images/project-1-cover.jpg" alt="A green and yellow 3D-printed U-shaped controller with an OLED screen and four push buttons on top"></div>
+<h1>Breadboard Calculator</h1>
+<p class="sub">A calculator I built on a breadboard with a Raspberry Pi Pico 2, with my own order-of-operations solver and a graphing mode.</p>
+<div class="thumb fit"><img src="images/project-3-cover.jpg" alt="A breadboard covered in wires and buttons with a small OLED screen in front of it showing a graph"></div>
 <article>
 <h2>Overview</h2>
-<p>This project is a handheld controller with a built-in OLED screen that plays a few arcade-style games. It includes a 3D-printed enclosure that I designed in CAD and runs using a Raspberry Pi Pico 2 that I programmed.</p>
-<p>I completed it in three phases. First, I programmed the games and wired them to a breadboard. Then, after learning CAD in a Boston University class, I designed the controller and 3D-printed it. Finally, after learning to solder effectively, I wired the system together inside it.</p>
+<p>I completed this project at the end of my junior year of high school as a final project that I chose for AP Computer Science A. I challenged myself to program a functional PEMDAS system using only standard functions in Python, and after finishing that challenge, I added a graphing system.</p>
+<p>The result is a calculator built on breadboards with a Raspberry Pi Pico 2 and an OLED screen, with buttons for entering numbers and operations.</p>
 <h2>How it works</h2>
-<p>The system is controlled by a Raspberry Pi Pico 2. The visuals use a 128x64 pixel SSD1306 OLED screen over I2C, and the system takes input from the four tactile buttons on the controller. A rocker switch is mounted on the inside wall between the grips.</p>
-<p>The code is written in MicroPython. A menu on the screen lets you scroll through the games with one button and start the selected game with another, and a third button quits a game and returns to the menu. Each game is its own module that the menu launches. The four games are:</p>
-<ul>
-<li><strong>Flappy Bird:</strong> flap through gaps in obstacles that speed up as your score climbs.</li>
-<li><strong>Pong:</strong> play against a computer-controlled paddle.</li>
-<li><strong>Arrow Dodge:</strong> dodge arrows that fire across the screen using left, right, and jump buttons.</li>
-<li><strong>Donkey Kong:</strong> a platformer inspired by the original where you work through stages while avoiding barrels and arrows.</li>
-</ul>
-<figure><img src="images/project-1-in-hand.jpg" alt="The finished controller held in one hand, with the game menu showing on its screen" loading="lazy"><figcaption>The finished controller in hand, showing the game menu.</figcaption></figure>
-<h2>Design and build</h2>
-<p>I used CAD to design the controller in two parts: a U-shaped body with two grips, and a lid that holds the screen and buttons. Both parts were 3D-printed. After printing, I soldered the buttons to the lid and wired the system together.</p>
-<figure class="plot"><img src="images/project-1-cad.png" alt="CAD model of the assembled controller, showing the two grips and the rocker switch on the inside wall" loading="lazy"><figcaption>CAD model of the assembled controller.</figcaption></figure>
-<h2>Demos</h2>
-<div class="demos">
-<figure><video controls playsinline preload="none" poster="videos/project-1-flappy-bird.jpg" src="videos/project-1-flappy-bird.mp4"></video><figcaption>Flappy Bird</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="videos/project-1-pong.jpg" src="videos/project-1-pong.mp4"></video><figcaption>Pong</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="videos/project-1-arrow-dodge.jpg" src="videos/project-1-arrow-dodge.mp4"></video><figcaption>Arrow Dodge</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="videos/project-1-dk.jpg" src="videos/project-1-dk.mp4"></video><figcaption>Donkey Kong</figcaption></figure>
+<p>The calculator runs on a Raspberry Pi Pico 2 and draws everything on an SSD1306 OLED screen. It has 5 number buttons, and each one can represent two different numbers using a "2nd mode" system. Clicking the 2nd button switches modes, and a blue LED lights up to show that 2nd mode is active. The rest of the buttons include delete, enter, and the arithmetic functions (+, -, (, ), *, /, ^), and a traverse button lets you scroll back through earlier entries.</p>
+<p>The math itself is a solver that I wrote using only standard Python functions. It breaks the typed expression into a list of numbers and operators, solves anything inside parentheses first, including nested parentheses, and then works through the remaining operations in PEMDAS order.</p>
+<div class="pair">
+<figure><img src="images/project-3-input.jpg" alt="The OLED screen showing the typed expression 1+.3(77)/4" loading="lazy"><figcaption>The expression typed in.</figcaption></figure>
+<figure><img src="images/project-3-output.jpg" alt="The OLED screen showing the answer 6.775" loading="lazy"><figcaption>The answer after pressing enter.</figcaption></figure>
+</div>
+<p>Graphing mode lets you enter up to three equations in terms of x, called y1, y2, and y3. To draw them, the calculator runs the same solver for each equation at x values in steps of 0.25 and plots a pixel for every answer on a set of tick-marked axes.</p>
+<figure><img src="images/project-3-graph.jpg" alt="The OLED screen showing several equations graphed on tick-marked axes" loading="lazy"><figcaption>Equations graphed on the OLED screen.</figcaption></figure>
+<h2>Demo</h2>
+<div class="demos one">
+<figure><video controls playsinline preload="none" poster="videos/project-3-graphing.jpg" src="videos/project-3-graphing.mp4"></video><figcaption>Graphing demo</figcaption></figure>
 </div>
 <h2>Code and files</h2>
-<p>The repository has the full code, the CAD files, more pictures, and the demo videos in full quality: <a href="https://github.com/eric-greene2/Arcade-Controller">github.com/eric-greene2/Arcade-Controller</a>.</p>
+<p>The repository has the full code, photos, and the demo video: <a href="https://github.com/eric-greene2/Breadboard-Calculator">github.com/eric-greene2/Breadboard-Calculator</a>.</p>
 </article>
 </div></main>
 <footer><div class="wrap">&copy; 2026 Eric Greene</div></footer>

@@ -93,10 +93,27 @@ section.me h2{font:800 clamp(2.5rem,7vw,4.5rem)/1.05 'Archivo',sans-serif;letter
 .page h2{font-size:1.35rem;margin:40px 0 12px}
 .page article p{margin:0 0 1em;color:#cfcae0}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;color:var(--muted);font-size:.9rem}
-</style>
+/* TOUCHUPS-START */
+::selection{background:var(--yellow);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:rgba(6,5,11,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+header .wrap{padding-top:16px;padding-bottom:14px}
+nav a{position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover::after{transform:scaleX(1)}
+.card h4{transition:color .2s}.card:hover h4,.card:focus-visible h4{color:var(--yellow)}
+.thumb{box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.card:hover .thumb{box-shadow:0 18px 40px -18px rgba(255,201,40,.25)}
+.page figure img{box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.page article a:hover{text-decoration-thickness:2px}
+.page h2{padding-top:8px;border-top:1px solid var(--line);margin-top:48px}
+.page article>h2:first-of-type{border-top:0;margin-top:0}
+.back{transition:color .2s,transform .2s}.back:hover{transform:translateX(-3px)}
+@media(max-width:560px){nav a{margin-left:18px}.grid{gap:32px 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* TOUCHUPS-END */</style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="index.html">Eric Greene</a><nav><a href="index.html#about">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">Eric Greene</a><nav><a href="connect.html">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
 <main class="page"><div class="wrap">
 <a class="back" href="index.html#projects">Back to projects</a>
 <h1>Accelerating k-Nearest Neighbors Classification by Creating Two Dataset Optimization Algorithms</h1>

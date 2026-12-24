@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BU Big Backs | Eric Greene</title>
+<title>Arcade Game Controller | Eric Greene</title>
 <meta name="description" content="Project details.">
 <meta name="theme-color" content="#06050b">
-<meta property="og:type" content="website"><meta property="og:title" content="BU Big Backs | Eric Greene"><meta property="og:description" content="Project details.">
+<meta property="og:type" content="website"><meta property="og:title" content="Arcade Game Controller | Eric Greene"><meta property="og:description" content="Project details.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306050b'/%3E%3Cpath d='M37 6 16 36h14l-5 22 23-32H34z' fill='%23ffc928'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,41 +93,58 @@ section.me h2{font:800 clamp(2.5rem,7vw,4.5rem)/1.05 'Archivo',sans-serif;letter
 .page h2{font-size:1.35rem;margin:40px 0 12px}
 .page article p{margin:0 0 1em;color:#cfcae0}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;color:var(--muted);font-size:.9rem}
-</style>
+/* TOUCHUPS-START */
+::selection{background:var(--yellow);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:rgba(6,5,11,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+header .wrap{padding-top:16px;padding-bottom:14px}
+nav a{position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover::after{transform:scaleX(1)}
+.card h4{transition:color .2s}.card:hover h4,.card:focus-visible h4{color:var(--yellow)}
+.thumb{box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.card:hover .thumb{box-shadow:0 18px 40px -18px rgba(255,201,40,.25)}
+.page figure img{box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.page article a:hover{text-decoration-thickness:2px}
+.page h2{padding-top:8px;border-top:1px solid var(--line);margin-top:48px}
+.page article>h2:first-of-type{border-top:0;margin-top:0}
+.back{transition:color .2s,transform .2s}.back:hover{transform:translateX(-3px)}
+@media(max-width:560px){nav a{margin-left:18px}.grid{gap:32px 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* TOUCHUPS-END */</style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="index.html">Eric Greene</a><nav><a href="index.html#about">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">Eric Greene</a><nav><a href="connect.html">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
 <main class="page"><div class="wrap">
 <a class="back" href="index.html#projects">Back to projects</a>
-<h1>BU Big Backs</h1>
-<p class="sub">A web app that displays BU's dining hall menus in one place where students can search by food types and dietary restrictions, rate dishes, and give dining staff feedback.</p>
-<div class="thumb plot logo"><img src="images/project-5-cover.png" alt="The BU Big Backs logo: a Boston terrier eating a burger in front of a large red BU, with the words Big Backs below"></div>
+<h1>Arcade Game Controller</h1>
+<p class="sub">A 3D-printed handheld controller with a built-in screen that plays four arcade-style games I programmed.</p>
+<div class="thumb fit p1"><img src="images/project-1-cover.jpg" alt="A green and yellow 3D-printed U-shaped controller with an OLED screen and four push buttons on top"></div>
 <article>
 <h2>Overview</h2>
-<p>BU's dining hall menus live on separate sites in different formats, which makes it hard to find a meal that fits your diet, especially if you have allergies or dietary restrictions. I and three other BU students created BU Big Backs to place every dining hall menu in one location, so students can search, filter by allergen and diet, and see what other students love. It also gives dining staff data on how well each hall serves students with dietary needs.</p>
-<p>The app covers the three Fresh Food Co. dining halls: West Campus, Marciano Commons, and Warren Towers.</p>
+<p>This project is a handheld controller with a built-in OLED screen that plays a few arcade-style games. It includes a 3D-printed enclosure that I designed in CAD and runs using a Raspberry Pi Pico 2 that I programmed.</p>
+<p>I completed it in three phases. First, I programmed the games and wired them to a breadboard. Then, after learning CAD in a Boston University class, I designed the controller and 3D-printed it. Finally, after learning to solder effectively, I wired the system together inside it.</p>
 <h2>How it works</h2>
-<p>The backend pulls BU's menus from the public BU Dining API when it starts and then once a day, collecting today plus the next six days. The web app uses that data for these features:</p>
+<p>The system is controlled by a Raspberry Pi Pico 2. The visuals use a 128x64 pixel SSD1306 OLED screen over I2C, and the system takes input from the four tactile buttons on the controller. A rocker switch is mounted on the inside wall between the grips.</p>
+<p>The code is written in MicroPython. A menu on the screen lets you scroll through the games with one button and start the selected game with another, and a third button quits a game and returns to the menu. Each game is its own module that the menu launches. The four games are:</p>
 <ul>
-<li><strong>Search and filter:</strong> find any dish on campus by name, hall, meal, station, diet (vegetarian, vegan, gluten-free, halal, or Cool Food), or allergen.</li>
-<li><strong>Dish details:</strong> description, ingredients, nutrition facts, allergens, and student comments.</li>
-<li><strong>Most loved dishes:</strong> tap the heart to like a dish, and the home page ranks the favorites.</li>
-<li><strong>Near me:</strong> see what the closest halls are serving, matched to your restrictions.</li>
-<li><strong>Dining hall stats:</strong> compare halls on dietary coverage and nutrition over time, so staff can spot gaps.</li>
-<li><strong>Feedback and forums:</strong> rate meals, comment on dishes, request new ones, and join anonymous threads for each hall.</li>
-<li><strong>Profiles:</strong> save dietary restrictions, allergies, your home hall, and your meal plan, with optional Google sign-in.</li>
+<li><strong>Flappy Bird:</strong> flap through gaps in obstacles that speed up as your score climbs.</li>
+<li><strong>Pong:</strong> play against a computer-controlled paddle.</li>
+<li><strong>Arrow Dodge:</strong> dodge arrows that fire across the screen using left, right, and jump buttons.</li>
+<li><strong>Donkey Kong:</strong> a platformer inspired by the original where you work through stages while avoiding barrels and arrows.</li>
 </ul>
-<h3>Tech stack</h3>
-<ul>
-<li><strong>Backend:</strong> a Python standard-library HTTP server, with pandas and numpy for the menu analysis (I worked with the backend for this project).</li>
-<li><strong>Frontend:</strong> TanStack Start, React 19, TypeScript, Tailwind CSS, and shadcn/ui.</li>
-<li><strong>Database and sign-in:</strong> Supabase (Postgres and Google OAuth), with migrations managed by Drizzle.</li>
-<li><strong>Data source:</strong> BU Dining API supplied during DS+X Hackathon</li>
-</ul>
-<h2>Access the website here</h2>
-<p><a href="https://bu-big-backs-v2.vercel.app/">bu-big-backs-v2.vercel.app</a></p>
+<figure><img src="images/project-1-in-hand.jpg" alt="The finished controller held in one hand, with the game menu showing on its screen" loading="lazy"><figcaption>The finished controller in hand, showing the game menu.</figcaption></figure>
+<h2>Design and build</h2>
+<p>I used CAD to design the controller in two parts: a U-shaped body with two grips, and a lid that holds the screen and buttons. Both parts were 3D-printed. After printing, I soldered the buttons to the lid and wired the system together.</p>
+<figure class="plot"><img src="images/project-1-cad.png" alt="CAD model of the assembled controller, showing the two grips and the rocker switch on the inside wall" loading="lazy"><figcaption>CAD model of the assembled controller.</figcaption></figure>
+<h2>Demos</h2>
+<div class="demos">
+<figure><video controls playsinline preload="none" poster="videos/project-1-flappy-bird.jpg" src="videos/project-1-flappy-bird.mp4"></video><figcaption>Flappy Bird</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="videos/project-1-pong.jpg" src="videos/project-1-pong.mp4"></video><figcaption>Pong</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="videos/project-1-arrow-dodge.jpg" src="videos/project-1-arrow-dodge.mp4"></video><figcaption>Arrow Dodge</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="videos/project-1-dk.jpg" src="videos/project-1-dk.mp4"></video><figcaption>Donkey Kong</figcaption></figure>
+</div>
 <h2>Code and files</h2>
-<p>The repository has the full app, the API reference, and setup instructions: <a href="https://github.com/eric-greene2/BU-Big-Backs">github.com/eric-greene2/BU-Big-Backs</a>.</p>
+<p>The repository has the full code, the CAD files, more pictures, and the demo videos in full quality: <a href="https://github.com/eric-greene2/Arcade-Controller">github.com/eric-greene2/Arcade-Controller</a>.</p>
 </article>
 </div></main>
 <footer><div class="wrap">&copy; 2026 Eric Greene</div></footer>
