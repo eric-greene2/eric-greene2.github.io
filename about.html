@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Eric Greene</title>
+<meta name="description" content="About Eric Greene, an electrical engineering student at Boston University.">
+<meta name="theme-color" content="#06050b">
+<meta property="og:type" content="website"><meta property="og:title" content="Eric Greene | Engineering Portfolio"><meta property="og:description" content="Portfolio of Eric Greene, an electrical engineering student focused on renewable energy and power systems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306050b'/%3E%3Cpath d='M37 6 16 36h14l-5 22 23-32H34z' fill='%23ffc928'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--ink:#06050b;--panel:#0e0a1f;--line:#2a2547;--blue:#5b8cff;--yellow:#ffc928;--text:#ece9f6;--muted:#a6a1bd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--text);font:400 1.05rem/1.65 'IBM Plex Sans',system-ui,sans-serif;background:radial-gradient(900px 520px at 6% -4%,#1e1244,transparent 70%),var(--ink);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:12px}
+.brand{font:800 1.3rem 'Archivo',sans-serif;color:var(--text);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;margin-left:28px}
+nav a:hover{color:var(--yellow)}
+a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:2px}
+h1,h2,h3{font-family:'Archivo',sans-serif;margin:0;line-height:1.15}
+.intro{padding:clamp(48px,14vh,140px) 0 clamp(40px,10vh,110px);text-align:center}
+.intro h1 span{display:block}.intro h1 .role{font:500 clamp(1.15rem,3.8vw,2.5rem)/1.2 'Archivo',sans-serif;letter-spacing:.01em;color:var(--muted);margin-top:.45em}
+.intro h1{font:800 clamp(2.75rem,9vw,6.5rem)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;margin:0}
+.about{padding:0 0 clamp(72px,12vh,140px)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:center}
+.copy{max-width:34rem}
+.hi{font:800 clamp(2.5rem,6vw,4rem)/1.1 'Archivo',sans-serif;margin:0 0 .6em}
+.copy p:not(.hi){margin:0 0 1.5em;font-size:clamp(1.125rem,1.8vw,1.375rem);line-height:1.6;text-wrap:pretty}
+.copy p:last-child{margin-bottom:0;color:var(--muted)}
+.art svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.art *{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .b{stroke:#5b8cff}.art .y{stroke:#ffc928}.art .v{stroke:#9b7bff}.art .g{stroke:#2a2547}
+.art .f{fill:#ffc928}.art .n{fill:#06050b}.art .l{opacity:.55}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.art .panel,.art .sunhit{pointer-events:all}.art .sun,.art .rays,.art .cell{pointer-events:none}
+.art .sun,.art .panel{transition:fill .3s,filter .3s}
+.art .cell{fill:#ffc928;fill-opacity:0;stroke:none;transition:fill-opacity .4s}
+.art svg.charging .cell{fill-opacity:.65;transition-delay:var(--d)}
+.art svg.charging .sun{fill:rgba(255,201,40,.3)}
+.art svg.charging .panel{filter:drop-shadow(0 0 8px rgba(255,201,40,.7))}
+section.projects h2{font:800 clamp(2.5rem,7vw,4.5rem)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;text-align:center;margin:0 0 clamp(36px,6vh,64px)}
+.art .f{transition:filter .2s}.art .f:hover{filter:drop-shadow(0 0 7px #ffc928)}
+.art .l{transition:opacity .25s}.art .net:hover .l{opacity:1}
+.art .n{transition:fill .25s}.art .n:hover{fill:#9b7bff}
+header .wrap.r{justify-content:flex-end}
+section.projects{padding:clamp(48px,9vh,96px) 0}
+h2{font-size:1.6rem;font-weight:700;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:40px 32px}
+.card{display:block;color:inherit;text-decoration:none}
+.thumb{aspect-ratio:16/10;border:1px solid var(--line);border-radius:6px;background:linear-gradient(135deg,#16102f,#0a0817);display:grid;place-items:center;color:var(--muted);font-size:.95rem;transition:border-color .2s}
+.thumb{transition:border-color .2s,transform .25s}@media(prefers-reduced-motion:no-preference){.card:hover .thumb{transform:translateY(-3px)}}
+.card:hover .thumb,.card:focus-visible .thumb{border-color:var(--yellow)}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain;padding:5%}
+.thumb.photo{overflow:hidden}.thumb.photo img{padding:0;object-fit:cover}
+.thumb.plot{background:#fff;border-color:#e4e1ee}
+.thumb.wide img{padding:3%}
+.thumb.fit{position:relative;overflow:hidden}.thumb.fit img{position:absolute;inset:0;width:100%;height:100%;padding:0;object-fit:cover}.thumb.p1 img{object-position:50% 38%}
+.cat{font:700 clamp(1.5rem,3vw,2rem)/1.2 'Archivo',sans-serif;margin:0 0 28px;padding-bottom:14px;border-bottom:1px solid var(--line)}.grid+.cat{margin-top:72px}
+.thumb.logo{position:relative;overflow:hidden}.thumb.logo img{position:absolute;inset:6%;width:88%;height:88%;padding:0;object-fit:contain}
+.me{padding:clamp(48px,9vh,96px) 0 clamp(64px,10vh,110px)}
+section.me h2{font:800 clamp(2.5rem,7vw,4.5rem)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;text-align:center;margin:0 0 clamp(36px,6vh,64px)}
+.me-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:start}
+.me-copy p{margin:0;max-width:34rem;font-size:clamp(1.125rem,1.8vw,1.375rem);line-height:1.6;text-wrap:pretty}
+.me-links{list-style:none;margin:0 auto;padding:0;max-width:560px;border-top:1px solid var(--line)}
+.me-links li{border-bottom:1px solid var(--line)}
+.me-links a{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:18px 4px;color:var(--text);text-decoration:none}
+.me-links .lab{display:inline-flex;align-items:center;gap:12px}.me-links svg{width:20px;height:20px;fill:currentColor;flex:none}.me-links a:hover,.me-links a:hover span{color:var(--yellow)}.me-links span{color:var(--muted)}.me-links b{font-weight:500}
+@media(max-width:820px){.me-grid{grid-template-columns:1fr}}
+.card h4{font-size:1.25rem;font-weight:600;margin:16px 0 4px}
+.card p{margin:0;color:var(--muted)}
+.back{display:inline-block;color:var(--muted);text-decoration:none;margin:48px 0 32px}
+.back:hover{color:var(--yellow)}
+.page h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:12px}
+.page .sub{color:var(--muted);max-width:40em;margin:0 0 40px}
+.page .thumb{aspect-ratio:16/9;border-radius:6px}.page .thumb.photo,.page .thumb.plot{aspect-ratio:16/10}
+.page .thumb.wide{aspect-ratio:auto;padding:28px}.page .thumb.wide img{height:auto;padding:0}
+.page .thumb.fit{aspect-ratio:16/10}.page .thumb.p1{aspect-ratio:auto;max-width:860px}.page .thumb.p1 img{position:static;height:auto}.page article a{color:var(--yellow);text-underline-offset:3px}
+.page .demos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:calc(min(100vw,1100px) - 2*clamp(20px,5vw,48px));margin:20px 0 36px}
+.page .demos figure{margin:0}.demos video{display:block;width:100%;aspect-ratio:9/16;border-radius:6px;border:1px solid var(--line);background:#000}.page .demos figcaption{text-align:center}
+@media(max-width:760px){.page .demos{grid-template-columns:repeat(2,1fr);width:auto}}
+.page .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0}.page .pair figure{margin:0}.page .demos.one{grid-template-columns:minmax(0,300px);width:auto}
+.page .thumb.logo{aspect-ratio:16/9}.page .thumb.logo img{inset:24px;width:calc(100% - 48px);height:calc(100% - 48px)}
+.page h3{font-size:1.1rem;font-weight:700;margin:32px 0 10px}.page figure.plot img{background:#fff;padding:14px}.tbl{overflow-x:auto;margin:16px 0 28px}.page table{border-collapse:collapse;width:100%;min-width:420px}.page th,.page td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}.page th{color:var(--muted);font-weight:500}
+.page figure{margin:36px 0}.page figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.page figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
+.page ul{margin:12px 0 0;padding-left:1.2em;color:#cfcae0}.page li{margin:6px 0}
+.page dl{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;margin:16px 0 28px}.page dt{color:var(--muted)}.page dd{margin:0;color:var(--text)}
+.page article{max-width:42em;padding:48px 0 32px}
+.page h2{font-size:1.35rem;margin:40px 0 12px}
+.page article p{margin:0 0 1em;color:#cfcae0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;color:var(--muted);font-size:.9rem}
+/* TOUCHUPS-START */
+::selection{background:var(--yellow);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:rgba(6,5,11,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+header .wrap{padding-top:16px;padding-bottom:14px}
+nav a{position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover::after{transform:scaleX(1)}
+.card h4{transition:color .2s}.card:hover h4,.card:focus-visible h4{color:var(--yellow)}
+.thumb{box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.card:hover .thumb{box-shadow:0 18px 40px -18px rgba(255,201,40,.25)}
+.page figure img{box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.page article a:hover{text-decoration-thickness:2px}
+.page h2{padding-top:8px;border-top:1px solid var(--line);margin-top:48px}
+.page article>h2:first-of-type{border-top:0;margin-top:0}
+.back{transition:color .2s,transform .2s}.back:hover{transform:translateX(-3px)}
+@media(max-width:560px){nav a{margin-left:18px}.grid{gap:32px 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* TOUCHUPS-END */.connect-photo{margin:0}.connect-photo img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.me-links .resume-link b{color:var(--yellow)}
+.connect-page{padding-top:clamp(24px,5vh,56px)}
+@media(max-width:820px){.connect-photo{max-width:420px;margin:0 auto}}</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Eric Greene</a><nav><a href="about.html">About</a><a href="connect.html">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
+<main class="page"><div class="wrap">
+<h1 style="margin-top:48px">About</h1>
+<article style="padding-top:24px">
+<p>I'm an electrical engineering student at Boston University and a member of the Kilachand Honors College. I'm particularly interested in computer networks, power systems, and renewable energy. I've performed 2 years of machine learning research using Python at Adelphi University, focusing on the creation and optimization of k-Nearest Neighbors algorithms. At the Columbia University Science Honors program, I took two classes, titled "Powering the Future: The Physics of Fusion Energy" and "Quantum Computing". I performed research at Brookhaven National Laboratory this summer, where I tested the impact of cosmic radiation on silicon using the Tandem Van de Graaff Particle Accelerator, and will be returning this winter for the <a href="https://www.bnl.gov/education/programs/program.php?q=117" target="_blank" rel="noopener">2027 Mini-Semester Program</a>.</p>
+<p>At Boston University, I'm a part of the BU Mars Rover Club's electrical team, and work specifically on our drone project. I'm also aiming to work with the communications team, and am studying to get a technician class radio license to do so. I'm also a member of the Cleantech club. Last year, I was my high school's Student Government Association President, and I launched our official Ping-Pong Club.</p>
+</article>
+</div></main>
+<footer><div class="wrap">&copy; 2026 Eric Greene</div></footer>
+</body>
+</html>
