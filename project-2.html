@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accelerating k-Nearest Neighbors Classification by Creating Two Dataset Optimization Algorithms | Eric Greene</title>
+<meta name="description" content="Project details.">
+<meta name="theme-color" content="#06050b">
+<meta property="og:type" content="website"><meta property="og:title" content="Accelerating k-Nearest Neighbors Classification by Creating Two Dataset Optimization Algorithms | Eric Greene"><meta property="og:description" content="Project details.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306050b'/%3E%3Cpath d='M37 6 16 36h14l-5 22 23-32H34z' fill='%23ffc928'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--ink:#06050b;--panel:#0e0a1f;--line:#2a2547;--blue:#5b8cff;--yellow:#ffc928;--text:#ece9f6;--muted:#a6a1bd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--text);font:400 1.05rem/1.65 'IBM Plex Sans',system-ui,sans-serif;background:radial-gradient(900px 520px at 6% -4%,#1e1244,transparent 70%),var(--ink);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:12px}
+.brand{font:800 1.3rem 'Archivo',sans-serif;color:var(--text);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;margin-left:28px}
+nav a:hover{color:var(--yellow)}
+a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:2px}
+h1,h2,h3{font-family:'Archivo',sans-serif;margin:0;line-height:1.15}
+.intro{padding:clamp(48px,14vh,140px) 0 clamp(40px,10vh,110px);text-align:center}
+.intro h1 span{display:block}.intro h1 .role{font:500 clamp(1.15rem,3.8vw,2.5rem)/1.2 'Archivo',sans-serif;letter-spacing:.01em;color:var(--muted);margin-top:.45em}
+.intro h1{font:800 clamp(2.75rem,9vw,6.5rem)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;margin:0}
+.about{padding:0 0 clamp(72px,12vh,140px)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:center}
+.copy{max-width:34rem}
+.hi{font:800 clamp(2.5rem,6vw,4rem)/1.1 'Archivo',sans-serif;margin:0 0 .6em}
+.copy p:not(.hi){margin:0 0 1.5em;font-size:clamp(1.125rem,1.8vw,1.375rem);line-height:1.6;text-wrap:pretty}
+.copy p:last-child{margin-bottom:0;color:var(--muted)}
+.art svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.art *{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .b{stroke:#5b8cff}.art .y{stroke:#ffc928}.art .v{stroke:#9b7bff}.art .g{stroke:#2a2547}
+.art .f{fill:#ffc928}.art .n{fill:#06050b}.art .l{opacity:.55}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.art .panel,.art .sunhit{pointer-events:all}.art .sun,.art .rays,.art .cell{pointer-events:none}
+.art .sun,.art .panel{transition:fill .3s,filter .3s}
+.art .cell{fill:#ffc928;fill-opacity:0;stroke:none;transition:fill-opacity .4s}
+.art svg.charging .cell{fill-opacity:.65;transition-delay:var(--d)}
+.art svg.charging .sun{fill:rgba(255,201,40,.3)}
+.art svg.charging .panel{filter:drop-shadow(0 0 8px rgba(255,201,40,.7))}
+section.projects h2{font:800 clamp(2.5rem,7vw,4.5rem)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;text-align:center;margin:0 0 clamp(36px,6vh,64px)}
+.art .f{transition:filter .2s}.art .f:hover{filter:drop-shadow(0 0 7px #ffc928)}
+.art .l{transition:opacity .25s}.art .net:hover .l{opacity:1}
+.art .n{transition:fill .25s}.art .n:hover{fill:#9b7bff}
+header .wrap.r{justify-content:flex-end}
+section.projects{padding:clamp(48px,9vh,96px) 0}
+h2{font-size:1.6rem;font-weight:700;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:40px 32px}
+.card{display:block;color:inherit;text-decoration:none}
+.thumb{aspect-ratio:16/10;border:1px solid var(--line);border-radius:6px;background:linear-gradient(135deg,#16102f,#0a0817);display:grid;place-items:center;color:var(--muted);font-size:.95rem;transition:border-color .2s}
+.thumb{transition:border-color .2s,transform .25s}@media(prefers-reduced-motion:no-preference){.card:hover .thumb{transform:translateY(-3px)}}
+.card:hover .thumb,.card:focus-visible .thumb{border-color:var(--yellow)}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain;padding:5%}
+.thumb.photo{overflow:hidden}.thumb.photo img{padding:0;object-fit:cover}
+.thumb.plot{background:#fff;border-color:#e4e1ee}
+.thumb.wide img{padding:3%}
+.thumb.fit{position:relative;overflow:hidden}.thumb.fit img{position:absolute;inset:0;width:100%;height:100%;padding:0;object-fit:cover}.thumb.p1 img{object-position:50% 38%}
+.cat{font:700 clamp(1.5rem,3vw,2rem)/1.2 'Archivo',sans-serif;margin:0 0 28px;padding-bottom:14px;border-bottom:1px solid var(--line)}.grid+.cat{margin-top:72px}
+.thumb.logo{position:relative;overflow:hidden}.thumb.logo img{position:absolute;inset:6%;width:88%;height:88%;padding:0;object-fit:contain}
+.me{padding:clamp(48px,9vh,96px) 0 clamp(64px,10vh,110px)}
+section.me h2{font:800 clamp(2.5rem,7vw,4.5rem)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;text-align:center;margin:0 0 clamp(36px,6vh,64px)}
+.me-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:start}
+.me-copy p{margin:0;max-width:34rem;font-size:clamp(1.125rem,1.8vw,1.375rem);line-height:1.6;text-wrap:pretty}
+.me-links{list-style:none;margin:0 auto;padding:0;max-width:560px;border-top:1px solid var(--line)}
+.me-links li{border-bottom:1px solid var(--line)}
+.me-links a{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:18px 4px;color:var(--text);text-decoration:none}
+.me-links .lab{display:inline-flex;align-items:center;gap:12px}.me-links svg{width:20px;height:20px;fill:currentColor;flex:none}.me-links a:hover,.me-links a:hover span{color:var(--yellow)}.me-links span{color:var(--muted)}.me-links b{font-weight:500}
+@media(max-width:820px){.me-grid{grid-template-columns:1fr}}
+.card h4{font-size:1.25rem;font-weight:600;margin:16px 0 4px}
+.card p{margin:0;color:var(--muted)}
+.back{display:inline-block;color:var(--muted);text-decoration:none;margin:48px 0 32px}
+.back:hover{color:var(--yellow)}
+.page h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:12px}
+.page .sub{color:var(--muted);max-width:40em;margin:0 0 40px}
+.page .thumb{aspect-ratio:16/9;border-radius:6px}.page .thumb.photo,.page .thumb.plot{aspect-ratio:16/10}
+.page .thumb.wide{aspect-ratio:auto;padding:28px}.page .thumb.wide img{height:auto;padding:0}
+.page .thumb.fit{aspect-ratio:16/10}.page .thumb.p1{aspect-ratio:auto;max-width:860px}.page .thumb.p1 img{position:static;height:auto}.page article a{color:var(--yellow);text-underline-offset:3px}
+.page .demos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:calc(min(100vw,1100px) - 2*clamp(20px,5vw,48px));margin:20px 0 36px}
+.page .demos figure{margin:0}.demos video{display:block;width:100%;aspect-ratio:9/16;border-radius:6px;border:1px solid var(--line);background:#000}.page .demos figcaption{text-align:center}
+@media(max-width:760px){.page .demos{grid-template-columns:repeat(2,1fr);width:auto}}
+.page .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0}.page .pair figure{margin:0}.page .demos.one{grid-template-columns:minmax(0,300px);width:auto}
+.page .thumb.logo{aspect-ratio:16/9}.page .thumb.logo img{inset:24px;width:calc(100% - 48px);height:calc(100% - 48px)}
+.page h3{font-size:1.1rem;font-weight:700;margin:32px 0 10px}.page figure.plot img{background:#fff;padding:14px}.tbl{overflow-x:auto;margin:16px 0 28px}.page table{border-collapse:collapse;width:100%;min-width:420px}.page th,.page td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}.page th{color:var(--muted);font-weight:500}
+.page figure{margin:36px 0}.page figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.page figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
+.page ul{margin:12px 0 0;padding-left:1.2em;color:#cfcae0}.page li{margin:6px 0}
+.page dl{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;margin:16px 0 28px}.page dt{color:var(--muted)}.page dd{margin:0;color:var(--text)}
+.page article{max-width:42em;padding:48px 0 32px}
+.page h2{font-size:1.35rem;margin:40px 0 12px}
+.page article p{margin:0 0 1em;color:#cfcae0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Eric Greene</a><nav><a href="index.html#about">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
+<main class="page"><div class="wrap">
+<a class="back" href="index.html#projects">Back to projects</a>
+<h1>Accelerating k-Nearest Neighbors Classification by Creating Two Dataset Optimization Algorithms</h1>
+<p class="sub">Research on two algorithms that compress training data so k-NN classification runs faster without losing much accuracy.</p>
+<div class="thumb plot wide"><img src="images/project-2-cover.png" alt="Two scatter plots of brain tumor training data in PCA space: the original data on the left and the MkM-compressed data on the right"></div>
+<article>
+<h2>Overview</h2>
+<p>k-Nearest Neighbors (k-NN) algorithms classify data based on the known classifications of similar data. They have a wide range of applications, ranging from medical diagnostics to financial predictions. The problem is that k-NN struggles with large or high-dimensional datasets, since every new input has to be compared against the whole training set. Most existing methods of reducing runtime focus on making the software more efficient, so I set out to optimize the datasets themselves.</p>
+<p>My engineering goal was to design a dataset optimization algorithm that reduces runtime by limiting dataset size and dimensionality without losing substantial accuracy. The two algorithms that I created to achieve this goal are the Modified k-Means (MkM) and Proportion of Variance Outliers Removed (POV-OR) algorithms. For both algorithms that I created, the training data only has to be compressed once, and the compressed version can then be saved and reused for every future input.</p>
+<h2>How it works</h2>
+<h3>MkM</h3>
+<p>The MkM algorithm reduces the dataset size by merging similar points. It takes the first point in the training data, finds its nearest neighbors, and averages them into a single synthetic point. The original points are removed, and this repeats until too few points for another merge remain. The classifications are averaged, and the new points may have fractional classes, which softens the boundary between classes. In my tests I merged a number of points equal to the square root of the training data size, such that the speedup grows with the dataset. The plot at the top of this page shows one dataset before (left) and after the MkM algorithm was applied (right).</p>
+<h3>POV-OR</h3>
+<p>The POV-OR algorithm reduces both the size and the dimensionality of the dataset. It transforms the data into PCA space, keeping up to 8 principal components, then draws evenly spaced lines between the minimum and maximum of each component. Components that explain more of the variance get more lines. An unclassified synthetic point is placed wherever the lines cross, and a k-NN system is used to assign classifications to the synthetic points, referencing the original data. This produces a lattice of training points like the one below, with a fixed number of points that can be configured by the user.</p>
+<figure class="plot"><img src="images/project-2-lattice.png" alt="3D plot of the POV-OR synthetic training data: a lattice of points colored from red to blue by classification" loading="lazy"><figcaption>A small three-dimensional lattice of POV-OR synthetic training points, colored by classification.</figcaption></figure>
+<h3>Testing</h3>
+<p>Both algorithms were tested against regular k-NN using 11 diverse datasets spanning medical diagnostics, income predictions, and spam email classification. In each case, 20 trials were used with a 70:30 train-test split and paired t-tests to check if accuracy changes were significant. For runtime testing, one large dataset was sliced into different sizes, from 6,822 to 436,668 points.</p>
+<h2>Results</h2>
+<p>Both algorithms were effective in reducing the runtime of k-NN. The following table contains data for the largest slice of the test dataset, with 436,668 data points.</p>
+<div class="tbl"><table>
+<tr><th>Method</th><th>One-time preprocessing</th><th>k-NN runtime</th></tr>
+<tr><td>Original k-NN</td><td>None</td><td>3,685 s</td></tr>
+<tr><td>MkM</td><td>29 s</td><td>2.8 s</td></tr>
+<tr><td>POV-OR</td><td>521 s</td><td>30 s</td></tr>
+</table></div>
+<p>The runtime for standard k-NN grows at a polynomial rate, and was estimated to take more than 5 hours to classify 1,000,000 points. The MkM algorithm's runtime grew more slowly, but remained polynomial. The POV-OR algorithm's runtime grew roughly linearly with increasing dataset sizes, because it creates a set number of artificial data points. POV-OR was slower than the unmodified data for the smallest dataset slice tested, but quickly fell beneath the runtime of standard k-NN.</p>
+<figure class="plot"><img src="images/project-2-runtime.png" alt="Log-scale chart of k-NN runtime against dataset size for the original algorithm, MkM and POV-OR" loading="lazy"><figcaption>Runtime versus dataset size on a log scale for the original k-NN, MkM, and POV-OR.</figcaption></figure>
+<p>POV-OR maintained accuracy within 2% of the standard k-NN algorithm in 8 of the 11 datasets. In 5 cases, there was no statistically significant change, and in one, the heart disease dataset, an improvement was seen. MkM maintained accuracy within 2% in 6 of 11 trials, with 2 showing no significant change, demonstrating a potential accuracy deficit in exchange for the significant reduction in runtime.</p>
+<figure class="plot"><img src="images/project-2-accuracy.png" alt="Bar chart counting significant decreases, increases, insignificant changes and small accuracy drops for POV-OR and MkM" loading="lazy"><figcaption>Accuracy outcomes across the 11 datasets for POV-OR and MkM.</figcaption></figure>
+<p>POV-OR's preprocessing duration is longer than that of MkM, and the time it requires initially grows more quickly than that of MkM. By contrast, MkM failed to tell the classes apart for three imbalanced datasets.</p>
+<p>The MkM algorithm is ideal for providing very fast results when some accuracy loss is acceptable. One such use case could be in social media recommendation systems. POV-OR is best for massive datasets due to its linear runtime increases, and functions well in cases where accuracy is important, like in medical diagnostics. After the data is compressed once by either algorithm, that compressed data could be reused for further classifications.</p>
+<p>Potential next steps for this project include working with multiclass classification and combining these methods with other software-based methods like a k-d tree.</p>
+</article>
+</div></main>
+<footer><div class="wrap">&copy; 2026 Eric Greene</div></footer>
+
+</body>
+</html>

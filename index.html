@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Greene | Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Eric Greene, an electrical engineering student focused on renewable energy and power systems.">
+<meta name="theme-color" content="#06050b">
+<meta property="og:type" content="website"><meta property="og:title" content="Eric Greene | Engineering Portfolio"><meta property="og:description" content="Portfolio of Eric Greene, an electrical engineering student focused on renewable energy and power systems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306050b'/%3E%3Cpath d='M37 6 16 36h14l-5 22 23-32H34z' fill='%23ffc928'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--ink:#06050b;--panel:#0e0a1f;--line:#2a2547;--blue:#5b8cff;--yellow:#ffc928;--text:#ece9f6;--muted:#a6a1bd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--text);font:400 1.05rem/1.65 'IBM Plex Sans',system-ui,sans-serif;background:radial-gradient(900px 520px at 6% -4%,#1e1244,transparent 70%),var(--ink);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:12px}
+.brand{font:800 1.3rem 'Archivo',sans-serif;color:var(--text);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;margin-left:28px}
+nav a:hover{color:var(--yellow)}
+a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:2px}
+h1,h2,h3{font-family:'Archivo',sans-serif;margin:0;line-height:1.15}
+.intro{padding:clamp(48px,14vh,140px) 0 clamp(40px,10vh,110px);text-align:center}
+.intro h1 span{display:block}.intro h1 .role{font:500 clamp(1.15rem,3.8vw,2.5rem)/1.2 'Archivo',sans-serif;letter-spacing:.01em;color:var(--muted);margin-top:.45em}
+.intro h1{font:800 clamp(2.75rem,9vw,6.5rem)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;margin:0}
+.about{padding:0 0 clamp(72px,12vh,140px)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:center}
+.copy{max-width:34rem}
+.hi{font:800 clamp(2.5rem,6vw,4rem)/1.1 'Archivo',sans-serif;margin:0 0 .6em}
+.copy p:not(.hi){margin:0 0 1.5em;font-size:clamp(1.125rem,1.8vw,1.375rem);line-height:1.6;text-wrap:pretty}
+.copy p:last-child{margin-bottom:0;color:var(--muted)}
+.art svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.art *{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .b{stroke:#5b8cff}.art .y{stroke:#ffc928}.art .v{stroke:#9b7bff}.art .g{stroke:#2a2547}
+.art .f{fill:#ffc928}.art .n{fill:#06050b}.art .l{opacity:.55}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.art .panel,.art .sunhit{pointer-events:all}.art .sun,.art .rays,.art .cell{pointer-events:none}
+.art .sun,.art .panel{transition:fill .3s,filter .3s}
+.art .cell{fill:#ffc928;fill-opacity:0;stroke:none;transition:fill-opacity .4s}
+.art svg.charging .cell{fill-opacity:.65;transition-delay:var(--d)}
+.art svg.charging .sun{fill:rgba(255,201,40,.3)}
+.art svg.charging .panel{filter:drop-shadow(0 0 8px rgba(255,201,40,.7))}
+section.projects h2{font:800 clamp(2.5rem,7vw,4.5rem)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;text-align:center;margin:0 0 clamp(36px,6vh,64px)}
+.art .f{transition:filter .2s}.art .f:hover{filter:drop-shadow(0 0 7px #ffc928)}
+.art .l{transition:opacity .25s}.art .net:hover .l{opacity:1}
+.art .n{transition:fill .25s}.art .n:hover{fill:#9b7bff}
+header .wrap.r{justify-content:flex-end}
+section.projects{padding:clamp(48px,9vh,96px) 0}
+h2{font-size:1.6rem;font-weight:700;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:40px 32px}
+.card{display:block;color:inherit;text-decoration:none}
+.thumb{aspect-ratio:16/10;border:1px solid var(--line);border-radius:6px;background:linear-gradient(135deg,#16102f,#0a0817);display:grid;place-items:center;color:var(--muted);font-size:.95rem;transition:border-color .2s}
+.thumb{transition:border-color .2s,transform .25s}@media(prefers-reduced-motion:no-preference){.card:hover .thumb{transform:translateY(-3px)}}
+.card:hover .thumb,.card:focus-visible .thumb{border-color:var(--yellow)}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain;padding:5%}
+.thumb.photo{overflow:hidden}.thumb.photo img{padding:0;object-fit:cover}
+.thumb.plot{background:#fff;border-color:#e4e1ee}
+.thumb.wide img{padding:3%}
+.thumb.fit{position:relative;overflow:hidden}.thumb.fit img{position:absolute;inset:0;width:100%;height:100%;padding:0;object-fit:cover}.thumb.p1 img{object-position:50% 38%}
+.cat{font:700 clamp(1.5rem,3vw,2rem)/1.2 'Archivo',sans-serif;margin:0 0 28px;padding-bottom:14px;border-bottom:1px solid var(--line)}.grid+.cat{margin-top:72px}
+.thumb.logo{position:relative;overflow:hidden}.thumb.logo img{position:absolute;inset:6%;width:88%;height:88%;padding:0;object-fit:contain}
+.me{padding:clamp(48px,9vh,96px) 0 clamp(64px,10vh,110px)}
+section.me h2{font:800 clamp(2.5rem,7vw,4.5rem)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;text-align:center;margin:0 0 clamp(36px,6vh,64px)}
+.me-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:start}
+.me-copy p{margin:0;max-width:34rem;font-size:clamp(1.125rem,1.8vw,1.375rem);line-height:1.6;text-wrap:pretty}
+.me-links{list-style:none;margin:0 auto;padding:0;max-width:560px;border-top:1px solid var(--line)}
+.me-links li{border-bottom:1px solid var(--line)}
+.me-links a{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:18px 4px;color:var(--text);text-decoration:none}
+.me-links .lab{display:inline-flex;align-items:center;gap:12px}.me-links svg{width:20px;height:20px;fill:currentColor;flex:none}.me-links a:hover,.me-links a:hover span{color:var(--yellow)}.me-links span{color:var(--muted)}.me-links b{font-weight:500}
+@media(max-width:820px){.me-grid{grid-template-columns:1fr}}
+.card h4{font-size:1.25rem;font-weight:600;margin:16px 0 4px}
+.card p{margin:0;color:var(--muted)}
+.back{display:inline-block;color:var(--muted);text-decoration:none;margin:48px 0 32px}
+.back:hover{color:var(--yellow)}
+.page h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:12px}
+.page .sub{color:var(--muted);max-width:40em;margin:0 0 40px}
+.page .thumb{aspect-ratio:16/9;border-radius:6px}.page .thumb.photo,.page .thumb.plot{aspect-ratio:16/10}
+.page .thumb.wide{aspect-ratio:auto;padding:28px}.page .thumb.wide img{height:auto;padding:0}
+.page .thumb.fit{aspect-ratio:16/10}.page .thumb.p1{aspect-ratio:auto;max-width:860px}.page .thumb.p1 img{position:static;height:auto}.page article a{color:var(--yellow);text-underline-offset:3px}
+.page .demos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:calc(min(100vw,1100px) - 2*clamp(20px,5vw,48px));margin:20px 0 36px}
+.page .demos figure{margin:0}.demos video{display:block;width:100%;aspect-ratio:9/16;border-radius:6px;border:1px solid var(--line);background:#000}.page .demos figcaption{text-align:center}
+@media(max-width:760px){.page .demos{grid-template-columns:repeat(2,1fr);width:auto}}
+.page .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0}.page .pair figure{margin:0}.page .demos.one{grid-template-columns:minmax(0,300px);width:auto}
+.page .thumb.logo{aspect-ratio:16/9}.page .thumb.logo img{inset:24px;width:calc(100% - 48px);height:calc(100% - 48px)}
+.page h3{font-size:1.1rem;font-weight:700;margin:32px 0 10px}.page figure.plot img{background:#fff;padding:14px}.tbl{overflow-x:auto;margin:16px 0 28px}.page table{border-collapse:collapse;width:100%;min-width:420px}.page th,.page td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}.page th{color:var(--muted);font-weight:500}
+.page figure{margin:36px 0}.page figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.page figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
+.page ul{margin:12px 0 0;padding-left:1.2em;color:#cfcae0}.page li{margin:6px 0}
+.page dl{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;margin:16px 0 28px}.page dt{color:var(--muted)}.page dd{margin:0;color:var(--text)}
+.page article{max-width:42em;padding:48px 0 32px}
+.page h2{font-size:1.35rem;margin:40px 0 12px}
+.page article p{margin:0 0 1em;color:#cfcae0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap r"><nav><a href="index.html#about">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
+<main>
+<section class="intro"><div class="wrap"><h1 id="name"><span>Eric Greene</span><span class="role">Engineering Portfolio</span></h1></div></section>
+<section id="intro" class="about"><div class="wrap about-grid"><div class="copy"><p class="hi">Hi!</p><p>I'm Eric, an electrical engineering student at Boston University's Kilachand Honors College. I love learning about renewable energy and power systems, and have a research background in machine learning and optimizing algorithms.</p><p>This page includes a few of my favorite projects.</p></div><div class="art"><svg viewBox="0 0 520 400" role="img" aria-label="Line drawing of wind turbines, a solar panel, the sun, a lightning bolt and a neural network"><path class="g" d="M10 380H510"/><path class="b" d="M124 380L129 168M136 380L131 168"/><circle class="b" cx="130" cy="160" r="5"/><g class="spin"><path class="b" d="M130 155V65M134.3 162.5L212.3 207.5M125.7 162.5L47.7 207.5"/></g><path class="b" d="M246 380L249 250M254 380L251 250"/><circle class="b" cx="250" cy="242" r="4"/><g class="spin"><path class="b" d="M250 238V187M254.3 244.5L297.6 269.5M245.7 244.5L202.4 269.5"/></g><path class="y panel" d="M340 285L470 255L490 315L360 345Z"/><path class="cell" d="M340.0 285.0L383.3 275.0L393.3 305.0L350.0 315.0Z" style="--d:0.36s"/><path class="cell" d="M350.0 315.0L393.3 305.0L403.3 335.0L360.0 345.0Z" style="--d:0.46s"/><path class="cell" d="M383.3 275.0L426.7 265.0L436.7 295.0L393.3 305.0Z" style="--d:0.18s"/><path class="cell" d="M393.3 305.0L436.7 295.0L446.7 325.0L403.3 335.0Z" style="--d:0.28s"/><path class="cell" d="M426.7 265.0L470.0 255.0L480.0 285.0L436.7 295.0Z" style="--d:0.00s"/><path class="cell" d="M436.7 295.0L480.0 285.0L490.0 315.0L446.7 325.0Z" style="--d:0.10s"/><path class="y" d="M383.3 275L403.3 335M426.7 265L446.7 325M350 315L480 285"/><path class="y" d="M425 330V380M405 380H445"/><circle class="sunhit" cx="440" cy="170" r="46"/><circle class="y sun" cx="440" cy="170" r="22"/><path class="y rays" d="M472.0 170.0L482.0 170.0M462.6 192.6L469.7 199.7M440.0 202.0L440.0 212.0M417.4 192.6L410.3 199.7M408.0 170.0L398.0 170.0M417.4 147.4L410.3 140.3M440.0 138.0L440.0 128.0M462.6 147.4L469.7 140.3"/><path class="y f" d="M326 58L296 112H314L304 158L342 98H322L336 58Z"/><g class="net"><path class="v l" d="M390 40L440 28"/><path class="v l" d="M390 40L440 60"/><path class="v l" d="M390 40L440 92"/><path class="v l" d="M390 80L440 28"/><path class="v l" d="M390 80L440 60"/><path class="v l" d="M390 80L440 92"/><path class="v l" d="M440 28L490 46"/><path class="v l" d="M440 28L490 74"/><path class="v l" d="M440 60L490 46"/><path class="v l" d="M440 60L490 74"/><path class="v l" d="M440 92L490 46"/><path class="v l" d="M440 92L490 74"/><circle class="v n" cx="390" cy="40" r="5"/><circle class="v n" cx="390" cy="80" r="5"/><circle class="v n" cx="440" cy="28" r="5"/><circle class="v n" cx="440" cy="60" r="5"/><circle class="v n" cx="440" cy="92" r="5"/><circle class="v n" cx="490" cy="46" r="5"/><circle class="v n" cx="490" cy="74" r="5"/></g></svg></div></div></section>
+<section id="projects" class="projects"><div class="wrap"><h2>Projects</h2>
+<h3 class="cat" id="electronics">Electronics</h3>
+<div class="grid">
+<a class="card" href="project-1.html"><div class="thumb fit p1"><img src="images/project-1-cover.jpg" alt="A green and yellow 3D-printed U-shaped controller with an OLED screen and four push buttons on top"></div><h4>Arcade Game Controller</h4><p>A 3D-printed handheld controller with a built-in screen that plays four arcade-style games I programmed.</p></a>
+<a class="card" href="project-3.html"><div class="thumb fit"><img src="images/project-3-cover.jpg" alt="A breadboard covered in wires and buttons with a small OLED screen in front of it showing a graph"></div><h4>Breadboard Calculator</h4><p>A calculator on a breadboard with my own PEMDAS solver and a graphing mode, running on a Raspberry Pi Pico 2.</p></a>
+<a class="card" href="project-4.html"><div class="thumb photo"><img src="images/project-4-cover.jpg" alt="The finished room temperature monitor, a black box with an LCD on top reading 72.2 F, 22.3 C and Cold Warning!"></div><h4>Room Temperature Sensor</h4><p>A room temperature sensor that I created for an intro to engineering class.</p></a>
+</div>
+<h3 class="cat" id="software">Software</h3>
+<div class="grid">
+<a class="card" href="project-2.html"><div class="thumb plot wide"><img src="images/project-2-cover.png" alt="Two scatter plots of brain tumor training data in PCA space: the original data on the left and the MkM-compressed data on the right"></div><h4>Accelerating k-Nearest Neighbors Classification by Creating Two Dataset Optimization Algorithms</h4><p>Creating two data compression algorithms to reduce <span style="white-space:nowrap">k-Nearest</span> Neighbors runtime</p></a>
+<a class="card" href="project-5.html"><div class="thumb plot logo"><img src="images/project-5-cover.png" alt="The BU Big Backs logo: a Boston terrier eating a burger in front of a large red BU, with the words Big Backs below"></div><h4>BU Big Backs (AI Assisted)</h4><p>A web app made collaboratively with three other students that displays BU's dining hall menus in one place where students can search by food types and dietary restrictions, rate dishes, and give dining staff feedback.</p></a>
+</div></div></section>
+<section id="about" class="me"><div class="wrap"><h2>Connect</h2>
+<ul class="me-links">
+<li><a href="mailto:greeneeric845@gmail.com"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>Email</span><b>greeneeric845@gmail.com</b></a></li>
+<li><a href="https://www.linkedin.com/in/eric-greene2/" target="_blank" rel="noopener"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</span><b>linkedin.com/in/eric-greene2</b></a></li>
+<li><a href="https://github.com/eric-greene2" target="_blank" rel="noopener"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</span><b>github.com/eric-greene2</b></a></li>
+<li><a href="https://www.animalleague.org/blog/spotlight-stories/faces-of-the-league/2026-volunteer-appreciation-month-eric-greene/" target="_blank" rel="noopener"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="4.5" cy="11" rx="2.2" ry="2.8"/><ellipse cx="9" cy="6" rx="2.2" ry="2.8"/><ellipse cx="15" cy="6" rx="2.2" ry="2.8"/><ellipse cx="19.5" cy="11" rx="2.2" ry="2.8"/><path d="M12 11c-3.3 0-6 3.3-6 6 0 2 1.6 3 3.3 3 1 0 1.8-.5 2.7-.5s1.7.5 2.7.5c1.7 0 3.3-1 3.3-3 0-2.700-2.700-6-6-6z"/></svg>See me here!</span><b>North Shore Animal League Volunteer Spotlight</b></a></li>
+</ul></div></section>
+</main>
+<footer><div class="wrap">&copy; 2026 Eric Greene</div></footer>
+<script>(function(){
+var n=document.getElementById("name"),cur=1,raf=0;
+function sm(p){return p*p*(3-2*p)}
+function tick(){raf=0;var d=(n.offsetTop+n.offsetHeight)*0.9,t=1-sm(Math.min(1,Math.max(0,window.scrollY/d)));cur+=(t-cur)*0.18;if(Math.abs(t-cur)<0.004)cur=t;n.style.opacity=cur;if(cur!==t)raf=requestAnimationFrame(tick);}
+window.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});tick();
+var svg=document.querySelector(".art svg");if(!svg)return;
+var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var hubs=svg.querySelectorAll("circle.b"),gs=svg.querySelectorAll(".spin");
+var T=[[130,160,.25],[250,242,.17]].map(function(c,i){return{g:gs[i],h:hubs[i],cx:c[0],cy:c[1],b:rm?0:c[2],v:rm?0:c[2],a:0,la:null}});
+var last=performance.now();
+window.addEventListener("pointermove",function(e){var R=svg.getBoundingClientRect().width/520*220;T.forEach(function(t){var r=t.h.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),d=Math.hypot(x,y);if(d<12){t.la=null;return;}var an=Math.atan2(y,x)*57.2958;if(t.la!==null){var da=an-t.la;da-=360*Math.round(da/360);var w=Math.max(0,1-d/R);t.v=Math.max(-10,Math.min(10,t.v+da*0.04*w));}t.la=an;});},{passive:true});
+document.documentElement.addEventListener("mouseleave",function(){T.forEach(function(t){t.la=null;});});
+function spin(now){var dt=Math.min(3,(now-last)/16.7);last=now;T.forEach(function(t){t.v+=(t.b-t.v)*0.012*dt;t.a+=t.v*dt;t.g.setAttribute("transform","rotate("+t.a.toFixed(2)+" "+t.cx+" "+t.cy+")");});requestAnimationFrame(spin);}
+requestAnimationFrame(spin);
+var hv=0;svg.querySelectorAll(".sunhit,.panel").forEach(function(el){el.addEventListener("pointerenter",function(){hv++;svg.classList.add("charging");});el.addEventListener("pointerleave",function(){hv=Math.max(0,hv-1);if(!hv)svg.classList.remove("charging");});});
+})();</script>
+</body>
+</html>
