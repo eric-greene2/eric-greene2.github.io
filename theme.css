@@ -1,0 +1,32 @@
+/* Lab-notebook theme: loaded after each page's inline styles */
+:root{--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace}
+body{background:radial-gradient(900px 520px at 6% -4%,#1e1244,transparent 70%),linear-gradient(rgba(91,140,255,.07) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(91,140,255,.07) 1px,transparent 1px) 0 0/36px 36px,var(--ink);background-attachment:fixed}
+nav a{font:500 .8rem var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.brand{font-family:var(--mono);font-weight:500;letter-spacing:-.02em}.brand::before{content:"> ";color:var(--yellow)}
+footer{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;border-top:1px dashed var(--line)}
+/* hard edges, flat panels, offset shadows instead of soft glow */
+.thumb,.ab-card,.ab-stats div,.page figure img,.connect-photo img,.page .demos video{border-radius:2px}
+.ab-card,.ab-stats div{background:var(--panel);border:1px solid var(--line);box-shadow:6px 6px 0 #17122f}
+.ab-card:hover{border-color:var(--yellow);box-shadow:6px 6px 0 rgba(255,201,40,.85);transform:translate(-3px,-3px)}
+.thumb{box-shadow:6px 6px 0 #17122f}
+.card:hover .thumb,.card:focus-visible .thumb{box-shadow:6px 6px 0 rgba(255,201,40,.85);transform:translate(-3px,-3px) rotate(0)}
+.page figure img{box-shadow:5px 5px 0 #17122f}
+@media(min-width:700px){.grid .card:nth-child(odd) .thumb{transform:rotate(-.5deg)}.grid .card:nth-child(even) .thumb{transform:rotate(.4deg)}}
+/* spec-sheet details */
+.ab-grid{counter-reset:n}.ab-card{position:relative;counter-increment:n}
+.ab-card::after{content:"No. 0" counter(n);position:absolute;top:20px;right:22px;font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5a5380}
+.ab-stats b{font-family:var(--mono);font-weight:500;letter-spacing:-.04em}
+.page .ab-tags li{border:1px dashed #3d3668;border-radius:0;background:none;color:var(--blue);font-family:var(--mono);font-size:.82rem}.page .ab-tags li::before{content:"#";color:var(--yellow);margin-right:4px}
+.page h2.ab-h,.cat{font-family:var(--mono);font-weight:500;font-size:clamp(1rem,2vw,1.2rem);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed var(--line)}
+.cat::before{color:var(--yellow);margin-right:.8em}#electronics::before{content:"01 /"}#software::before{content:"02 /"}
+.page h1::after{content:"";display:block;width:72px;height:7px;margin-top:16px;background:var(--yellow);transform:skewX(-24deg)}
+.ab-lead strong{background:linear-gradient(transparent 62%,rgba(255,201,40,.28) 62%);color:var(--text)}
+.ab-card a,.page article a{text-decoration-style:dotted;text-decoration-thickness:2px}
+.ab-ic{border-radius:0;border-style:dashed;background:none}
+.hi{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .3em;transform:rotate(-2.5deg);box-shadow:5px 5px 0 #17122f}
+.intro h1 .role{font-family:var(--mono);font-weight:400;font-size:clamp(.95rem,2.4vw,1.5rem);letter-spacing:.2em;text-transform:uppercase}
+section.projects h2,section.me h2{font-family:var(--mono);font-weight:500;letter-spacing:-.03em}
+section.projects h2::before{content:"~/";color:var(--yellow)}
+.me-links{border-top:1px dashed var(--line)}.me-links li{border-bottom:1px dashed var(--line)}
+.page figcaption{font-family:var(--mono);font-size:.78rem;letter-spacing:.02em}.page figcaption::before{content:"Fig. ";color:var(--yellow)}
+@media(prefers-reduced-motion:reduce){.grid .card .thumb{transform:none!important}}
