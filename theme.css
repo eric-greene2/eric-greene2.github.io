@@ -16,7 +16,6 @@ footer{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;border-top:1
 .ab-stats b{font-family:var(--mono);font-weight:500;letter-spacing:-.04em}
 .page h2.ab-h,.cat{font-family:var(--mono);font-weight:500;font-size:clamp(1rem,2vw,1.2rem);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed var(--line)}
 .page h1::after{content:"";display:block;width:72px;height:7px;margin-top:16px;background:var(--yellow);transform:skewX(-24deg)}
-.ab-lead strong{background:linear-gradient(transparent 62%,rgba(255,201,40,.28) 62%);color:var(--text)}
 .ab-card a,.page article a{text-decoration-style:dotted;text-decoration-thickness:2px}
 .ab-ic{border-radius:0;border-style:dashed;background:none}
 .hi{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .3em;transform:rotate(-2.5deg);box-shadow:5px 5px 0 #17122f}
