@@ -110,35 +110,35 @@ nav a:hover::after{transform:scaleX(1)}
 .back{transition:color .2s,transform .2s}.back:hover{transform:translateX(-3px)}
 @media(max-width:560px){nav a{margin-left:18px}.grid{gap:32px 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* TOUCHUPS-END */</style>
+/* TOUCHUPS-END */.page .cover-note{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="index.html">Eric Greene</a><nav><a href="about.html">About</a><a href="resume.html">Resume</a><a href="connect.html">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">Eric Greene</a><nav><a href="about.html">About</a><a href="Eric_Greene_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="connect.html">Connect</a><a href="index.html#projects">Projects</a></nav></div></header>
 <main class="page"><div class="wrap">
 <a class="back" href="index.html#projects">Back to projects</a>
 <h1>Reducing the Impact of Cosmic Radiation on a Silicon Wafer</h1>
-<p class="sub">A group experiment at Brookhaven National Laboratory in which silicon ions were fired into a silicon wafer before gold ions, to see whether the wafer would take less damage than one hit by gold ions alone.</p>
+<p class="sub">A group experiment at Brookhaven National Laboratory where silicon ions were fired at a silicon wafer prior to gold ion bombardment to test electronics integrity under different cosmic radiation conditions.</p>
 <div class="thumb photo"><img src="images/electron-beam-path.png" alt="A glowing blue-green ring of an electron beam curving through a dark chamber, next to a lit measuring scale"></div>
+<p class="cover-note">Image taken from an educational lab where our group was tasked with finding the charge-to-mass ratio of an electron.</p>
 <article>
 <h2>Overview</h2>
-<p>Cosmic radiation damages the silicon used in electronics, which is a problem for anything operating in space. For this experiment, I worked in a group of 5 students at Brookhaven National Laboratory (BNL) to test a way of reducing that damage. Our goal was to reduce the impact of cosmic radiation on a silicon wafer.</p>
+<p>Cosmic radiation poses a threat to electronics operating in space by damaging the silicon that they're composed of. For this experiment, I worked with five students at Brookhaven National Laboratory to experiment with reducing that damage. We aimed to reduce damage to the silicon wafer when compared with the control group.</p>
 <h2>The experiment</h2>
-<p>We used BNL's Tandem Van de Graaff, a particle accelerator, to bombard our silicon wafer with silicon ions. We then bombarded the same wafer with gold ions, which represented cosmic radiation. Other groups tested wafers that were hit with gold ions only, which gave us a baseline to compare against.</p>
+<p>Using BNL's Tandem Van de Graaff, we initially bombarded our silicon wafer with silicon ions at 8.64 &times; 10<sup>12</sup> ions per second for a total duration of 90 minutes. We then bombarded the same wafer with gold ions, with the goal of replicating the effects of cosmic radiation. The gold ion beam supplied 4.30 &times; 10<sup>12</sup> ions per second for a total duration of 172 minutes. Other groups tested wafers that were hit with gold ions only, one using the same number of ions per second as our group and another using more, providing a source of comparison.</p>
 <div class="pair">
-<figure><img src="images/me-at-Tandem.png" alt="Two people standing in front of the large gold-colored tank of the Tandem Van de Graaff accelerator" loading="lazy"><figcaption>In front of the Tandem Van de Graaff.</figcaption></figure>
-<figure><img src="images/wafer-showing-damage.png" alt="A silicon wafer fragment with a faint circular patch where the ion beam hit it" loading="lazy"><figcaption>The wafer after a beamline run at the Tandem facility, with the area hit by the beam visible as a faint circle.</figcaption></figure>
+<figure><img src="images/me-at-Tandem.png" alt="Two people standing in front of the large gold-colored tank of the Tandem Van de Graaff accelerator" loading="lazy"><figcaption>Me in front of the Tandem Van de Graaff.</figcaption></figure>
+<figure><img src="images/wafer-showing-damage.png" alt="A silicon wafer fragment with a faint circular patch where the ion beam hit it" loading="lazy"><figcaption>The wafer following ion bombardment by the Tandem Van de Graaff, with the area hit by the beam visible as a faint circle.</figcaption></figure>
 </div>
 <h2>Imaging the damage</h2>
-<p>After the ion bombardment, the wafer was imaged at the National Synchrotron Light Source II (NSLS-II). Before that, we prepared and fitted the sample for imaging at the Center for Functional Nanomaterials (CFN). Both are user facilities at BNL.</p>
+<p>Following the ion bombardment at the Tandem, the wafer needed to be fitted for imaging at the National Synchrotron Light Source II (NSLS-II). This fitting was performed at the Center for Functional Nanomaterials (CFN, pictured below). The fitted wafer was then mounted to a plate and imaged at NSLS-II, which provided the data needed to generate the animation shown below.</p>
 <div class="pair">
 <figure><img src="images/me-at-CFN.png" alt="Two people in cleanroom suits working at a large scientific instrument beside a computer screen" loading="lazy"><figcaption>At the Center for Functional Nanomaterials, fitting our sample for imaging at NSLS-II.</figcaption></figure>
 <figure><img src="images/wafer-imaging.webp" alt="Animated slices through the imaged wafer, colored by material density" loading="lazy"><figcaption>The wafer imaged at NSLS-II, colored by material density.</figcaption></figure>
 </div>
 <h2>Results</h2>
-<p>Compared to groups which only used gold ions, our wafer experienced less damage. This suggests that bombarding silicon with silicon ions first can reduce how much damage later high-energy ions cause.</p>
-<h2>A related lab: the electron's charge-to-mass ratio</h2>
-<p>The cover image comes from a collaborative educational lab that our group also performed at BNL. The goal was to find the charge-to-mass ratio of an electron. The glowing ring is the path of an electron beam bending in a magnetic field, and its size can be measured to calculate the ratio.</p>
+<p>Compared to that of the control group, our wafer experienced significantly less damage. This is shown by the lack of defects in where the white circle is present in the image. The graininess comes from noise, rather than actual damage. This suggests that our method of bombarding the wafer with silicon ions prior to replicating the effects of cosmic radiation had a positive effect on the structural integrity of the silicon wafer.</p>
 </article>
 </div></main>
 <footer><div class="wrap">&copy; 2026 Eric Greene</div></footer>
