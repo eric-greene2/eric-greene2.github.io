@@ -120,7 +120,10 @@ nav a:hover::after{transform:scaleX(1)}
 .ab-card:hover{border-color:var(--yellow);box-shadow:0 18px 40px -18px rgba(255,201,40,.25)}@media(prefers-reduced-motion:no-preference){.ab-card:hover{transform:translateY(-3px)}}
 .page .ab-card h3{margin:16px 0 8px;font-size:1.25rem}.ab-card p{margin:0;color:#cfcae0}.ab-card a{color:var(--yellow);text-underline-offset:3px}.ab-card a:hover{text-decoration-thickness:2px}
 .ab-ic{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;background:rgba(91,140,255,.1)}.ab-ic svg{width:24px;height:24px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ab-card:hover .ab-ic svg{stroke:var(--yellow)}
-@media(max-width:700px){.ab-grid,.ab-stats{grid-template-columns:1fr}}</style>
+@media(max-width:700px){.ab-grid,.ab-stats{grid-template-columns:1fr}}.page .ab-list{list-style:none;margin:14px 0 0;padding:0}.page .ab-list li{margin:0;padding:7px 0 7px 22px;position:relative;color:#cfcae0;border-bottom:1px dashed var(--line)}.page .ab-list li:last-child{border-bottom:0}.page .ab-list li::before{content:"";position:absolute;left:2px;top:50%;width:7px;height:7px;margin-top:-3.500px;background:var(--yellow);transform:skewX(-24deg)}
+@media(min-width:700px){.page .ab-list.cols{columns:2;column-gap:40px}.page .ab-list.cols li{break-inside:avoid}}
+.page .ab-awards{list-style:none;margin:0;padding:0;border-top:1px dashed var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.page .ab-awards li{margin:0;padding:14px 0;border-bottom:1px dashed var(--line);color:var(--text)}.page .ab-awards span{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+@media(max-width:700px){.page .ab-awards{grid-template-columns:1fr}}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="theme.css">
 </head>
 <body>
@@ -145,7 +148,26 @@ nav a:hover::after{transform:scaleX(1)}
 <section class="ab-card"><div class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div><h3>CleanTech</h3><p>As a member of the <a href="https://sites.bu.edu/cleantech/" target="_blank" rel="noopener">CleanTech</a> club, I hear about climate impact ranging from a school to global level. I've also participated in workshops involving solar panels and hydrogel batteries.</p></section>
 <section class="ab-card"><div class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg></div><h3>Python Peers</h3><p>I teach Boston University students to program in Python through the Python Peers club. I instructed students on the Pandas library, as well as loop and conditional fundamentals.</p></section>
 <section class="ab-card"><div class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="3"/><circle cx="17" cy="12" r="2"/><path d="M11 12h4"/></svg></div><h3>High school</h3><p>Last year, I was my high school's Student Government Association President, and I launched our official Ping-Pong Club. I was also the president of the chess and biology clubs, and vice president of the Code Conquest Club and Computer Science Honor Society.</p></section>
-</div></div></main>
+</div><h2 class="ab-h">Skills &amp; certifications</h2>
+<div class="ab-grid">
+<section class="ab-card"><div class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg></div><h3>Programming languages</h3><ul class="ab-list"><li>Python</li><li>MicroPython</li><li>C++</li><li>MATLAB</li></ul></section>
+<section class="ab-card"><div class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Languages</h3><ul class="ab-list"><li>English</li><li>Spanish</li></ul></section>
+<section class="ab-card wide"><div class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500a4 4 0 0 0-5 5L3 17l4 4 6.500-6.500a4 4 0 0 0 5-5l-2.500 2.500-2.500-.5-.5-2.500z"/></svg></div><h3>Technical skills</h3><ul class="ab-list cols"><li>Machine Learning (k-Nearest Neighbors)</li><li>Pandas Library for Python</li><li>Data Analysis</li><li>Network Configuration</li><li>Network and Computer Troubleshooting</li><li>AI-Assisted Software Development</li><li>Google Workspace</li><li>Breadboarding</li><li>Soldering</li></ul></section>
+<section class="ab-card wide"><div class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.500 14L7 22l5-3 5 3-1.500-8"/></svg></div><h3>Certifications</h3><ul class="ab-list"><li>CompTIA Network+ ce Certification (N10-009)</li><li>Basic MATLAB Skills</li></ul></section>
+</div>
+<h2 class="ab-h">Awards &amp; scholarships</h2>
+<ul class="ab-awards">
+<li>Boston University Presidential Scholarship</li>
+<li>Dr. Richard S Byers Service Award</li>
+<li>Rockville Centre Coalition for Youth Healthy Choices Scholarship</li>
+<li>Student Government Association Scholarship</li>
+<li>Pioneer Research Award</li>
+<li>New York State Scholarship for Academic Excellence</li>
+<li>University of Rochester Xerox Award for Innovation and Information Technology</li>
+<li>Second Prize, New York State Science Honor Scholarship Program</li>
+<li>National Spanish Exam Premio de Oro<span>Scored in the 98th percentile nationally</span></li>
+<li>HOBY Gold Level L4S Award 2025<span>250+ hours of community service</span></li>
+</ul></div></main>
 <footer><div class="wrap">&copy; 2026 Eric Greene</div></footer>
 </body>
 </html>
